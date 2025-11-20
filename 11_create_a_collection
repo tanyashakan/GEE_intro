@@ -1,0 +1,34 @@
+// =============================================================
+// MODULE — Why Use getS2Collection()? (Simple Demo)
+// =============================================================
+
+// 1) Define an AOI
+var AOI = ee.Geometry.Point([141.5, 42.5]).buffer(5000);
+Map.centerObject(AOI, 10);
+Map.addLayer(AOI, {color:'red'}, 'AOI');
+
+// -------------------------------------------------------------
+// Helper function that loads Sentinel-2 for ANY date range
+// -------------------------------------------------------------
+function getS2Collection(start, end) {
+  return ee.ImageCollection("COPERNICUS/S2_HARMONIZED")
+    .filterBounds(AOI)
+    .filterDate(start, end)
+    .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20));
+}
+
+// -------------------------------------------------------------
+// Example usage: load two different time windows
+// -------------------------------------------------------------
+
+// BEFORE period
+var s2_before = getS2Collection('2020-01-01', '2020-01-31').median();
+
+// AFTER period
+var s2_after  = getS2Collection('2020-06-01', '2020-06-30').median();
+
+// -------------------------------------------------------------
+// Show both on the map
+// -------------------------------------------------------------
+Map.addLayer(s2_before, {bands:['B4','B3','B2'], min:0, max:3000}, 'Before');
+Map.addLayer(s2_after,  {bands:['B4','B3','B2'], min:0, max:3000}, 'After');
