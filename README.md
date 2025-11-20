@@ -1,104 +1,137 @@
-// =============================================================
-// GOOGLE EARTH ENGINE (GEE) TEACHING REPOSITORY
-// Author: Hakan Tanyas
-// Course: Data-driven hazard modelling
-//
-// =============================================================
-// OVERVIEW
-// =============================================================
-//
-// This repository contains a complete, step-by-step introduction
-// to the Google Earth Engine JavaScript API. 
-// It is designed for students who are new to GEE, satellite data,
-// and cloud-based geospatial analysis.
-//
-// The modules are organized from basic concepts to more advanced,
-// real-world remote sensing workflows. 
-//
-// Each script can be opened and run independently in the 
-// GEE Code Editor. Students should follow the modules in order.
-//
-// URL: https://code.earthengine.google.com
-//
-// =============================================================
-// HOW TO USE THIS REPOSITORY
-// =============================================================
-//
-// 1. Start with Module 01 and move sequentially.
-// 2. Run each code block inside the module.
-// 3. Modify variables, filters, and parameters to experiment.
-// 4. Visualize results using Map.addLayer and ui.Chart.
-// 5. Complete exercises when included.
-// 6. For DEM and rainfall modules, try changing AOI, date ranges,
-//    and export resolutions.
-//
-// =============================================================
-// MODULE SUMMARY
-// =============================================================
-//
-// 01 — Introduction to GEE & Client vs Server
-//    • Difference between client-side JS and server-side EE objects
-//    • Variables, numbers, images, image collections
-//    • Basic filtering and object methods
-//
-// 02 — Functions & Mapping
-//    • JavaScript functions
-//    • Server-side vs client-side operations
-//    • map() over lists and image collections
-//
-// 03 — NDVI (Manual & Built-in)
-//    • Compute NDVI using the raw formula
-//    • Compute NDVI using normalizedDifference()
-//    • Add NDVI as a band vs return NDVI-only images
-//
-// 04 — DEM & Slope (SRTM)
-//    • Load SRTM DEM
-//    • Compute slope
-//    • Visualize elevation and slope
-//    • Export rasters to Google Drive
-//
-// 05 — Copernicus DEM (GLO-30)
-//    • Load and mosaic Copernicus DEM
-//    • Compute slope
-//    • Visualization and export
-//
-// 06 — CHIRPS Accumulated Rainfall
-//    • Load CHIRPS rainfall
-//    • Sum rainfall over a time window
-//    • Visualize accumulated precipitation
-//
-// 07 — CHIRPS Time-Series Analysis
-//    • Load multi-day rainfall series
-//    • Generate a time-series chart using ui.Chart
-//    • Calculate mean rainfall over an AOI
-//
-// 08 — Temporal Median NDVI
-//    • Compute NDVI for each S2 image
-//    • Take temporal median of NDVI
-//    • Visualize greening/browning patterns
-//
-// 09 — NDVI Pre/Post Event Comparison
-//    • Compute NDVI before an event (pre)
-//    • Compute NDVI after an event (post)
-//    • Calculate mean NDVI difference
-//    • Useful for landslides, wildfires, earthquakes, etc.
-//
-// 10 — Thresholding & Masking NDVI Loss
-//    • Mask NDVI change based on a threshold
-//    • Visualize areas with strong NDVI reduction
-//    • Example: vegetation loss mapping
-//
-// =============================================================
-// NOTES FOR STUDENTS
-// =============================================================
-//
-// • GEE executes operations on the server, not your local machine.
-// • print() objects to understand what you're working with.
-// • Always check the scale and projection of datasets.
-// • Use Map.centerObject(AOI) to explore your area of interest.
-// • Feel free to modify dates, bands, AOI, and visualization settings.
-// • When exporting images, ensure the region and scale are appropriate.
-//
-// =============================================================
-// ENJOY EXPLORING EARTH ENGINE!
-// =============================================================
+## 1. Access to Google Earth Engine (GEE)
+
+To run these scripts, you need:
+
+- A **Google account** (a personal Gmail account is fine; no institutional account is required).
+- An internet browser (Chrome, Firefox, Edge, etc.).
+
+Follow these steps:
+
+1. Go to the Earth Engine sign-up page:  
+   https://earthengine.google.com/signup/
+
+2. Sign in with your **Google account** (your personal Gmail is OK).
+
+3. Fill in the registration form:
+   - Select your role (e.g. *Student* or *Researcher*).
+   - Briefly describe that you will use Earth Engine for **education / research**.
+   - Accept the terms of service.
+
+4. Submit the form.  
+   - You may receive an email once your account is activated.
+   - If you try to open the Code Editor before activation, you may see an error message saying you don’t have access yet.
+
+5. Once your account is approved, open the Earth Engine Code Editor:  
+   https://code.earthengine.google.com  
+
+   Log in with the **same Google account** you used during registration.
+
+---
+
+## 2. Running the Scripts from This Repository
+
+This repository contains a set of `.js` files (JavaScript) to be run in the **GEE Code Editor**.
+
+### Step 1 – Open the Code Editor
+
+1. Go to: https://code.earthengine.google.com  
+2. Make sure you are logged in with the Google account that has Earth Engine access.
+
+### Step 2 – Open the GitHub Repository
+
+1. Open this GitHub repository in your browser.
+2. Click on one of the script files, for example:  
+   `01_intro_basics.js`
+
+3. Click the **"Raw"** button (if available), or simply select all the code in the file.
+
+4. Copy all the code (`Ctrl + A` then `Ctrl + C`, or `Cmd + A` then `Cmd + C` on macOS).
+
+### Step 3 – Create a New Script in GEE
+
+Back in the Earth Engine Code Editor:
+
+1. In the left panel (under **Scripts**), click on the **`< >` (New)`** button or **“New script”**.
+2. A new empty script will open in the main editor window.
+3. Paste the code you copied from GitHub into this window (`Ctrl + V` / `Cmd + V`).
+4. Click **Save**:
+   - Give the script a name, e.g. `01_intro_basics`.
+   - Choose a folder if you want to organize scripts (optional).
+
+Repeat this procedure for each module:
+- `01_intro_basics.js`
+- `02_functions_and_map.js`
+- `03_dem_srtm.js`
+- `04_dem_copernicus.js`
+- `05_chirps_accumulated.js`
+- `06_chirps_timeseries.js`
+- `07_median_ndvi.js`
+- `08_ndvi_basic.js`
+- `09_ndvi_GEE_function`
+- `10_ndvi_difference.js`
+- `11_create_a_collection`
+- `12_landslide_mapping.js`
+
+### Step 4 – Run a Script
+
+1. In the Code Editor, make sure the script you want is open.
+2. If the script requires an **Area of Interest (AOI)**, check if:
+   - It already defines a geometry in the code, or
+   - You need to draw a geometry using the drawing tools (point, polygon, etc.) and assign it to the variable used in the script (often called `geometry`, `aoi`, or similar).
+
+3. Click the **Run** button at the top of the editor.
+4. Watch the:
+   - **Map** panel for visual outputs (layers).
+   - **Console** tab (top right) for printed text, charts, or messages.
+
+### Step 5 – Work Through the Modules in Order
+
+For the best learning experience:
+
+1. Start with `01_intro_basics.js`.
+2. Continue with `02`, `03`, … up to `12`, following the numerical order.
+3. In each script:
+   - Read the comments at the top.
+   - Run the script.
+   - Change parameters such as:
+     - Dates
+     - AOI
+     - Bands
+     - Thresholds
+     - Visualization settings
+   - Re-run the script to see how the results change.
+
+---
+
+## 3. Troubleshooting
+
+- **I get a message saying I do not have access to Earth Engine.**  
+  → Make sure you have:
+  1. Filled in the sign-up form at https://earthengine.google.com/signup/  
+  2. Logged in with the same Google account that was approved.
+
+- **The script runs but the map is empty.**  
+  → Check:
+  - If the AOI (geometry) is correctly defined.
+  - If the date range includes valid data.
+  - If you used `Map.centerObject()` or manually zoomed to your area.
+
+- **I see red error messages in the Console.**  
+  → Read the error text carefully; common issues include:
+  - Typing mistakes in variable names.
+  - Using an AOI variable that has not been defined.
+  - Requesting data outside its available date range or region.
+
+---
+
+## 4. Notes for Students
+
+- Earth Engine runs calculations **on Google’s servers**, not on your laptop.
+- Use `print()` to inspect objects (images, collections, numbers).
+- Always be aware of:
+  - **Scale** (meter resolution of your analysis),
+  - **Projection** (coordinate system),
+  - **Region** (AOI).
+- When exporting images to Google Drive:
+  - Set a **reasonable scale and region** to avoid very large exports.
+- Feel free to experiment with the code; you are encouraged to modify and explore.
